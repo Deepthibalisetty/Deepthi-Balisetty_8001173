@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Base Template</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        /* Navigation Styles */
+        nav {
+            background-color: #333;
+            padding: 1rem;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 2rem;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        /* Main Content Styles */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        section {
+            margin-bottom: 2rem;
+        }
+        /* Welcome Banner Styles */
+        #welcomeBanner {
+            background-color: #007bff;
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        #welcomeBanner h2 {
+            margin-top: 0;
+            font-size: 1.8rem;
+        }
+        /* Highlight Class for Visual Emphasis */
+        .highlight {
+            background-color: #fff3cd;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #856404;
+        }
+        /* Image Gallery Styles */
+        .gallery-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+        .gallery-table td {
+            padding: 1.5rem;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .event-image {
+            border: 3px solid #007bff;
+            border-radius: 8px;
+            max-width: 100%;
+            height: auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+            display: block;
+        }
+        .event-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        .image-caption {
+            margin-top: 0.75rem;
+            font-weight: bold;
+            color: #333;
+            font-size: 0.95rem;
+        }
+        /* Event Registration Form Styles */
+        .registration-form {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 2rem auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: Arial, sans-serif;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #999;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .form-group input[type="date"] {
+            cursor: pointer;
+        }
+        .required-asterisk {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .form-submit {
+            background-color: #007bff;
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+        .form-submit:hover {
+            background-color: #0056b3;
+        }
+        .form-submit:active {
+            background-color: #004085;
+        }
+        #confirmationOutput {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 4px;
+            display: none;
+            background-color: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+        #confirmationOutput.show {
+            display: block;
+        }
+        /* Phone validation styles */
+        .phone-error {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        .form-group input.invalid {
+            border-color: #dc3545;
+            background-color: #fff8f9;
+        }
+        .form-group input.valid {
+            border-color: #28a745;
+            background-color: #f8fff9;
+        }
+        /* Fee display styles */
+        #feeDisplay {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+        #feeDisplay.show {
+            display: block;
+        }
+        /* Character counter styles */
+        .character-counter {
+            font-size: 0.875rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+        .character-counter.warning {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal-image {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        .event-image {
+            cursor: pointer;
+        }
+        .event-image:hover {
+            opacity: 0.8;
+        }
+        .submit-confirmation {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+        .submit-confirmation.show {
+            display: block;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -60%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+        .confirmation-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+        .confirmation-buttons button {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .btn-confirm {
+            background-color: #28a745;
+            color: white;
+        }
+        .btn-confirm:hover {
+            background-color: #218838;
+        }
+        .btn-cancel {
+            background-color: #6c757d;
+            color: white;
+        }
+        .btn-cancel:hover {
+            background-color: #5a6268;
+        }
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        .modal-backdrop.show {
+            display: block;
+        }
+        /* Video Section Styles */
+        .video-section {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .video-element {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            background-color: #000;
+        }
+        #videoMessage {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            display: none;
+            background-color: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            text-align: center;
+            font-weight: bold;
+            animation: fadeIn 0.5s ease-in;
+        }
+        #videoMessage.show {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .video-info {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #e7f3ff;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+            color: #004085;
+        }
+        .video-info strong {
+            color: #003366;
+        }
+        .unsaved-warning {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        /* Preferences and Geolocation Styles */
+        .preferences-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #f0f8ff;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .preferences-text {
+            color: #004085;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .btn-clear-preferences {
+            background-color: #ffc107;
+            color: #333;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .btn-clear-preferences:hover {
+            background-color: #ff9800;
+        }
+        .btn-clear-preferences:active {
+            background-color: #f57c00;
+        }
+        /* Geolocation Section */
+        .geolocation-section {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 2rem auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .btn-find-events {
+            background-color: #17a2b8;
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+        .btn-find-events:hover {
+            background-color: #138496;
+        }
+        .btn-find-events:active {
+            background-color: #0f6674;
+        }
+        .btn-find-events:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        #locationInfo {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 6px;
+            display: none;
+            background-color: #e8f5e9;
+            border: 2px solid #4caf50;
+            color: #1b5e20;
+        }
+        #locationInfo.show {
+            display: block;
+        }
+        #locationInfo.error {
+            background-color: #ffebee;
+            border-color: #f44336;
+            color: #b71c1c;
+        }
+        #locationInfo h4 {
+            margin: 0 0 1rem 0;
+            color: #2e7d32;
+        }
+        #locationInfo.error h4 {
+            color: #c62828;
+        }
+        #locationInfo p {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        #locationInfo strong {
+            color: #1b5e20;
+        }
+        #locationInfo.error strong {
+            color: #b71c1c;
+        }
+        .location-details {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .nearby-events-list {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 4px;
+        }
+        .nearby-events-list li {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+        .loading-spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(23, 162, 184, 0.3);
+            border-top: 2px solid #17a2b8;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* Footer Styles */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Section -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="help.html" target="_blank">Help</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Section -->
+    <main>
+        <section id="home">
+            <!-- Welcome Banner for Logged-in User -->
+            <div id="welcomeBanner">
+                <h2>Welcome Back!</h2>
+                <p>We're excited to see you again. Your portal dashboard is ready with all the latest updates and resources.</p>
+                <p>
+                    <span style="color: #ff6b6b; font-weight: bold; font-size: 1.1rem;"></span> Special Offer: Get 20% off on all premium features this month!</span>
+                </p>
+                <p>Browse our <span class="highlight">featured events</span> and don't miss out on this <span class="highlight">limited-time offer</span>.</p>
+            </div>
+
+            <h1>Welcome to the Portal</h1>
+            <p>This is the HTML5 base template that will be used across all portal pages.</p>
+        </section>
+
+        <section id="events">
+            <h2>Events</h2>
+            <p>Explore upcoming events and announcements:</p>
+            <ul>
+                <li><strong>Conference 2026</strong> - June 15, 2026</li>
+                <li><strong>Webinar Series</strong> - Every Tuesday at 2 PM</li>
+                <li><strong>Networking Session</strong> - July 1, 2026</li>
+            </ul>
+            <p>For more details, please visit our <a href="help.html" target="_blank">help documentation</a>.</p>
+
+            <!-- Image Gallery for Community Events -->
+            <h3>Community Events Gallery</h3>
+            <p>Check out highlights from our past community events:</p>
+            
+            <table class="gallery-table">
+                <!-- First Row -->
+                <tr>
+                    <td>
+                        <svg class="event-image" width="250" height="200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="250" height="200" fill="#FF6B6B"/>
+                            <text x="125" y="100" font-size="18" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Tech Conference</text>
+                        </svg>
+                        <div class="image-caption">Tech Conference 2025</div>
+                    </td>
+                    <td>
+                        <svg class="event-image" width="250" height="200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="250" height="200" fill="#4ECDC4"/>
+                            <text x="125" y="95" font-size="16" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Professional</text>
+                            <text x="125" y="120" font-size="16" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Workshop</text>
+                        </svg>
+                        <div class="image-caption">Professional Workshop</div>
+                    </td>
+                    <td>
+                        <svg class="event-image" width="250" height="200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="250" height="200" fill="#45B7D1"/>
+                            <text x="125" y="95" font-size="16" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Community</text>
+                            <text x="125" y="120" font-size="16" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Meetup</text>
+                        </svg>
+                        <div class="image-caption">Community Meetup</div>
+                    </td>
+                </tr>
+                <!-- Second Row -->
+                <tr>
+                    <td>
+                        <svg class="event-image" width="250" height="200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="250" height="200" fill="#F7DC6F"/>
+                            <text x="125" y="95" font-size="16" fill="black" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Networking</text>
+                            <text x="125" y="120" font-size="16" fill="black" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Event</text>
+                        </svg>
+                        <div class="image-caption">Networking Event</div>
+                    </td>
+                    <td>
+                        <svg class="event-image" width="250" height="200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="250" height="200" fill="#BB8FCE"/>
+                            <text x="125" y="95" font-size="16" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Leadership</text>
+                            <text x="125" y="120" font-size="16" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Seminar</text>
+                        </svg>
+                        <div class="image-caption">Leadership Seminar</div>
+                    </td>
+                    <td>
+                        <svg class="event-image" width="250" height="200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="250" height="200" fill="#85C1E2"/>
+                            <text x="125" y="95" font-size="16" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Annual</text>
+                            <text x="125" y="120" font-size="16" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">Celebration</text>
+                        </svg>
+                        <div class="image-caption">Annual Celebration</div>
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Video Invite Section with Media Events -->
+        <section id="videoSection">
+            <h2>Event Promo Video</h2>
+            <p>Watch our exciting event highlight video to get a taste of what's coming:</p>
+
+            <div class="video-section">
+                <div class="video-container">
+                    <!-- Video Element with oncanplay event -->
+                    <video 
+                        id="eventPromoVideo"
+                        class="video-element"
+                        controls 
+                        poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect fill='%23333' width='800' height='450'/%3E%3Ctext x='400' y='225' font-size='48' fill='white' text-anchor='middle' dominant-baseline='middle' font-weight='bold'%3EEvent Promo%3C/text%3E%3C/svg%3E"
+                        oncanplay="handleVideoCanPlay()"
+                        onplay="handleVideoPlay()"
+                        onpause="handleVideoPause()"
+                        onended="handleVideoEnded()">
+                        <!-- Video Source: Using a sample MP4 video -->
+                        <source src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc2FjMGVuYW1kYXRhAAAAAAAAA0GAAAF7BRD9/v3/AABDRXhwZWN0LWN0eTogdmlkZW8vbXA0LCBhdWRpby9tcDQsIGFwcGxpY2F0aW9uL3N1YnJpcFtdKHhtbCksIGFwcGxpY2F0aW9uL3Bkc2tJMABD" type="video/mp4">
+                        <!-- Fallback text for browsers that don't support video -->
+                        Your browser does not support the HTML5 video tag. Please use a modern browser to view the event promo video.
+                    </video>
+
+                    <!-- Video Ready Message -->
+                    <div id="videoMessage">
+                        ✓ Video ready to play! Click the play button to start watching.
+                    </div>
+
+                    <!-- Video Information -->
+                    <div class="video-info">
+                        <strong>Event Highlight Reel:</strong> Watch our best moments from previous events. 
+                        Learn more about what attendees experienced and get inspired for the upcoming event!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="register">
+            <h2>Event Registration</h2>
+            <p>Register for upcoming community events. Fill out the form below to secure your spot.</p>
+
+            <form id="eventRegistrationForm" class="registration-form" onsubmit="handleFormSubmit(event)">
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label for="fullName">Full Name <span class="required-asterisk">*</span></label>
+                    <input 
+                        type="text" 
+                        id="fullName" 
+                        name="fullName" 
+                        placeholder="Enter your full name"
+                        autofocus
+                        required>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required-asterisk">*</span></label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="your.email@example.com"
+                        required>
+                </div>
+
+                <!-- Phone Number Field with Blur Validation -->
+                <div class="form-group">
+                    <label for="phone">Phone Number <span class="required-asterisk">*</span></label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="9778675634"
+                        onblur="validatePhoneNumber()"
+                        required>
+                    <div id="phoneError" class="phone-error"></div>
+                </div>
+
+                <!-- Event Date Field -->
+                <div class="form-group">
+                    <label for="eventDate">Event Date <span class="required-asterisk">*</span></label>
+                    <input 
+                        type="date" 
+                        id="eventDate" 
+                        name="eventDate"
+                        required>
+                </div>
+
+                <!-- Event Type Selection with Change Event for Fee Display -->
+                <div class="form-group">
+                    <label for="eventType">Event Type <span class="required-asterisk">*</span></label>
+                    <select id="eventType" name="eventType" onchange="displayEventFee()" required>
+                        <option value="">-- Select an Event Type --</option>
+                        <option value="Conference" data-fee="150">Conference - $150</option>
+                        <option value="Workshop" data-fee="75">Workshop - $75</option>
+                        <option value="Webinar" data-fee="0">Webinar - FREE</option>
+                        <option value="Networking" data-fee="50">Networking Event - $50</option>
+                        <option value="Seminar" data-fee="100">Professional Seminar - $100</option>
+                        <option value="Meetup" data-fee="25">Community Meetup - $25</option>
+                    </select>
+                    <div id="feeDisplay"></div>
+                </div>
+
+                <!-- Message/Feedback Field with Character Counter -->
+                <div class="form-group">
+                    <label for="message">Additional Message / Feedback <span class="required-asterisk">*</span></label>
+                    <textarea 
+                        id="message" 
+                        name="message" 
+                        placeholder="Tell us anything else we should know about your registration... (max 500 characters)"
+                        onkeyup="updateCharacterCount()"
+                        onkeydown="updateCharacterCount()"
+                        oninput="updateCharacterCount()"
+                        maxlength="500"
+                        required>
+                    </textarea>
+                    <div id="charCounter" class="character-counter">0 / 500 characters</div>
+                </div>
+
+                <!-- Submit Button with Click Event for Confirmation -->
+                <button type="button" class="form-submit" onclick="handleSubmitClick()">Register for Event</button>
+
+                <!-- Confirmation Output -->
+                <output id="confirmationOutput"></output>
+
+                <!-- Preferences Section with Clear Button -->
+                <div class="preferences-section">
+                    <span class="preferences-text"></span>Your preferences are saved locally for future visits</span>
+                    <button type="button" class="btn-clear-preferences" onclick="clearAllPreferences()">Clear Preferences</button>
+                </div>
+            </form>
+
+            <!-- Geolocation for Nearby Events Section -->
+            <div class="geolocation-section">
+                <h3 style="margin-top: 0; color: #333;"> Find Nearby Events</h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">
+                    Click the button below to find events near your location. We'll use your GPS coordinates to suggest relevant events in your area.
+                </p>
+
+                <button type="button" class="btn-find-events" id="findEventsBtn" onclick="requestUserLocation()">
+                    Find Nearby Events
+                </button>
+
+                <!-- Location Information Display -->
+                <div id="locationInfo"></div>
+            </div>
+
+            <!-- Submit Confirmation Modal -->
+            <div id="modalBackdrop" class="modal-backdrop"></div>
+            <div id="submitConfirmation" class="submit-confirmation">
+                <h3 style="margin-top: 0; color: #333;">Confirm Your Registration</h3>
+                <p id="confirmationText" style="color: #666; line-height: 1.6;"></p>
+                <div class="confirmation-buttons">
+                    <button class="btn-confirm" onclick="submitForm()">Yes, Register</button>
+                    <button class="btn-cancel" onclick="cancelSubmission()">Cancel</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Get in touch with our team:</p>
+            <ul>
+                <li><strong>Email:</strong> support@portal.com</li>
+                <li><strong>Phone:</strong> +1 (555) 123-4567</li>
+                <li><strong>Address:</strong> 123 Portal Street, Tech City, TC 12345</li>
+            </ul>
+            <p>Need help? Check our <a href="help.html" target="_blank">Help Documentation</a> or contact us above.</p>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 Portal. All rights reserved.</p>
+        <p>Base Template for Portal Pages</p>
+    </footer>
+
+    <!-- Form Submission Handler Script -->
+    <script>
+        // ========================================
+        // FORM STATE TRACKING FOR UNLOAD WARNING
+        // ========================================
+        let formHasChanges = false;
+
+        // Track form changes
+        document.addEventListener('DOMContentLoaded', function() {
+            const formInputs = document.querySelectorAll('#eventRegistrationForm input, #eventRegistrationForm select, #eventRegistrationForm textarea');
+            
+            formInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    // Check if any field has a value
+                    const anyFieldFilled = Array.from(formInputs).some(field => {
+                        if (field.type === 'text' || field.type === 'email' || field.type === 'tel' || field.type === 'date') {
+                            return field.value.trim() !== '';
+                        } else if (field.type === 'select-one') {
+                            return field.value !== '';
+                        } else if (field.tagName === 'TEXTAREA') {
+                            return field.value.trim() !== '';
+                        }
+                        return false;
+                    });
+                    
+                    formHasChanges = anyFieldFilled;
+                });
+                
+                input.addEventListener('input', function() {
+                    const anyFieldFilled = Array.from(formInputs).some(field => {
+                        if (field.type === 'text' || field.type === 'email' || field.type === 'tel' || field.type === 'date') {
+                            return field.value.trim() !== '';
+                        } else if (field.type === 'select-one') {
+                            return field.value !== '';
+                        } else if (field.tagName === 'TEXTAREA') {
+                            return field.value.trim() !== '';
+                        }
+                        return false;
+                    });
+                    
+                    formHasChanges = anyFieldFilled;
+                });
+            });
+        });
+
+        // ========================================
+        // ONBEFOREUNLOAD - Warn Before Leaving Page
+        // ========================================
+        window.addEventListener('beforeunload', function(event) {
+            if (formHasChanges) {
+                // Modern browsers require returning a string, though they may ignore it
+                const message = 'You have unsaved changes in the registration form. Are you sure you want to leave?';
+                event.returnValue = message;
+                return message;
+            }
+        });
+
+        // ========================================
+        // VIDEO MEDIA EVENTS
+        // ========================================
+        
+        // ONCANPLAY - Display message when video is ready to play
+        function handleVideoCanPlay() {
+            console.log('Video can now play!');
+            const videoMessage = document.getElementById('videoMessage');
+            videoMessage.classList.add('show');
+            videoMessage.innerHTML = '✓ Video ready to play! Click the play button to start watching.';
+        }
+
+        // ONPLAY - Called when video starts playing
+        function handleVideoPlay() {
+            console.log('Video is now playing');
+            const videoMessage = document.getElementById('videoMessage');
+            videoMessage.innerHTML = '▶ Video is now playing...';
+        }
+
+        // ONPAUSE - Called when video is paused
+        function handleVideoPause() {
+            console.log('Video is paused');
+            const videoMessage = document.getElementById('videoMessage');
+            videoMessage.innerHTML = '⏸ Video paused. Click play to continue.';
+        }
+
+        // ONENDED - Called when video finishes playing
+        function handleVideoEnded() {
+            console.log('Video has ended');
+            const videoMessage = document.getElementById('videoMessage');
+            videoMessage.classList.add('show');
+            videoMessage.innerHTML = '✓ Video finished! Thank you for watching our event highlights.';
+        }
+
+        // ========================================
+        // LOCAL STORAGE - Save & Load Preferences
+        // ========================================
+        
+        // Save event type preference to localStorage
+        function saveEventTypePreference(eventType) {
+            if (eventType && eventType !== '') {
+                localStorage.setItem('preferredEventType', eventType);
+                console.log('Saved preference: ' + eventType);
+            }
+        }
+
+        // Load saved event type preference on page load
+        function loadEventTypePreference() {
+            const savedEventType = localStorage.getItem('preferredEventType');
+            if (savedEventType) {
+                const eventTypeSelect = document.getElementById('eventType');
+                eventTypeSelect.value = savedEventType;
+                console.log('Loaded preference: ' + savedEventType);
+                displayEventFee(); // Show fee for pre-selected event
+            }
+        }
+
+        // Handle event type change - save to localStorage
+        function displayEventFee() {
+            const eventTypeSelect = document.getElementById('eventType');
+            const feeDisplay = document.getElementById('feeDisplay');
+            const selectedOption = eventTypeSelect.options[eventTypeSelect.selectedIndex];
+            
+            if (selectedOption.value === '') {
+                feeDisplay.textContent = '';
+                return;
+            }
+            
+            // Save preference to localStorage
+            saveEventTypePreference(selectedOption.value);
+            
+            const fee = selectedOption.getAttribute('data-fee');
+            const eventType = selectedOption.value;
+            
+            if (fee === '0') {
+                feeDisplay.innerHTML = `<span style="color: #28a745;">✓ ${eventType} is FREE!</span>`;
+            } else {
+                feeDisplay.innerHTML = `<span>Registration Fee: <strong>$${fee}</strong></span>`;
+            }
+            feeDisplay.classList.add('show');
+        }
+
+        // ========================================
+        // CLEAR PREFERENCES - localStorage & sessionStorage
+        // ========================================
+        function clearAllPreferences() {
+            if (confirm('Are you sure you want to clear all saved preferences? This cannot be undone.')) {
+                // Clear localStorage
+                localStorage.removeItem('preferredEventType');
+                
+                // Clear sessionStorage
+                sessionStorage.clear();
+                
+                // Reset form
+                document.getElementById('eventType').value = '';
+                document.getElementById('feeDisplay').textContent = '';
+                
+                // Show confirmation
+                alert('✓ All preferences have been cleared!');
+                console.log('All preferences cleared');
+            }
+        }
+
+        // ========================================
+        // GEOLOCATION - Find Nearby Events
+        // ========================================
+        
+        // Request user's geolocation
+        function requestUserLocation() {
+            const findEventsBtn = document.getElementById('findEventsBtn');
+            const locationInfo = document.getElementById('locationInfo');
+            
+            // Check if geolocation is supported
+            if (!navigator.geolocation) {
+                locationInfo.classList.add('show', 'error');
+                locationInfo.innerHTML = `
+                    <h4>❌ Geolocation Not Supported</h4>
+                    <p>Your browser does not support geolocation. Please use a modern browser like Chrome, Firefox, or Safari.</p>
+                `;
+                return;
+            }
+            
+            // Disable button and show loading state
+            findEventsBtn.disabled = true;
+            findEventsBtn.innerHTML = '<span class="loading-spinner"></span> Requesting location...';
+            
+            // High accuracy geolocation options
+            const options = {
+                enableHighAccuracy: true,    // Use high accuracy (GPS)
+                timeout: 10000,              // 10 second timeout
+                maximumAge: 0                // Don't use cached position
+            };
+            
+            // Request position
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    // Success callback
+                    displayLocationSuccess(position);
+                    findEventsBtn.disabled = false;
+                    findEventsBtn.innerHTML = 'Find Nearby Events';
+                },
+                function(error) {
+                    // Error callback
+                    displayLocationError(error);
+                    findEventsBtn.disabled = false;
+                    findEventsBtn.innerHTML = 'Find Nearby Events';
+                },
+                options
+            );
+        }
+
+        // Display successful location result
+        function displayLocationSuccess(position) {
+            const locationInfo = document.getElementById('locationInfo');
+            const coords = position.coords;
+            
+            // Store location in sessionStorage
+            sessionStorage.setItem('userLatitude', coords.latitude);
+            sessionStorage.setItem('userLongitude', coords.longitude);
+            sessionStorage.setItem('locationTimestamp', new Date().toISOString());
+            
+            const latitude = coords.latitude.toFixed(6);
+            const longitude = coords.longitude.toFixed(6);
+            const accuracy = Math.round(coords.accuracy);
+            
+            // Sample nearby events based on coordinates
+            const nearbyEvents = getNearbyEvents(coords.latitude, coords.longitude);
+            
+            locationInfo.classList.remove('error');
+            locationInfo.classList.add('show');
+            locationInfo.innerHTML = `
+                <h4>✓ Your Location Found!</h4>
+                <p><strong>Latitude:</strong> ${latitude}</p>
+                <p><strong>Longitude:</strong> ${longitude}</p>
+                <p><strong>Accuracy:</strong> ±${accuracy} meters</p>
+                <p><strong>Timestamp:</strong> ${new Date(position.timestamp).toLocaleString()}</p>
+                
+                <div class="location-details">
+                    <h4 style="margin-top: 0; color: #2e7d32;">Nearby Events in Your Area:</h4>
+                    <ul class="nearby-events-list">
+                        ${nearbyEvents}
+                    </ul>
+                </div>
+            `;
+        }
+
+        // Display geolocation error
+        function displayLocationError(error) {
+            const locationInfo = document.getElementById('locationInfo');
+            let errorMessage = '';
+            
+            switch(error.code) {
+                case error.PERMISSION_DENIED:
+                    errorMessage = '❌ Permission Denied<br>You denied access to your location. Please enable location permissions in your browser settings to use this feature.';
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    errorMessage = '❌ Position Unavailable<br>Your location information is unavailable. Please check your GPS/Location settings and try again.';
+                    break;
+                case error.TIMEOUT:
+                    errorMessage = '❌ Request Timeout<br>The geolocation request took too long. Please check your internet connection and try again.';
+                    break;
+                default:
+                    errorMessage = '❌ Unknown Error<br>An unknown error occurred while trying to access your location. Please try again.';
+            }
+            
+            locationInfo.classList.add('show', 'error');
+            locationInfo.innerHTML = `<h4>${errorMessage}</h4>`;
+            console.error('Geolocation error:', error.message);
+        }
+
+        // Get nearby events based on coordinates
+        function getNearbyEvents(latitude, longitude) {
+            // Sample events data with coordinates
+            const allEvents = [
+                { name: 'Tech Conference 2026', lat: latitude + 0.05, lon: longitude + 0.03, distance: 5.2 },
+                { name: 'Professional Workshop', lat: latitude - 0.02, lon: longitude + 0.08, distance: 8.9 },
+                { name: 'Community Meetup', lat: latitude + 0.01, lon: longitude - 0.04, distance: 4.1 },
+                { name: 'Networking Event', lat: latitude - 0.03, lon: longitude + 0.02, distance: 3.5 },
+                { name: 'Leadership Seminar', lat: latitude + 0.04, lon: longitude - 0.06, distance: 7.2 }
+            ];
+            
+            // Sort by distance and get top 3
+            const nearby = allEvents
+                .sort((a, b) => a.distance - b.distance)
+                .slice(0, 3);
+            
+            return nearby.map((event, index) => 
+                `<li>${index + 1}. <strong>${event.name}</strong> - ${event.distance} km away</li>`
+            ).join('');
+        }
+
+        // Load preferences on page load
+        function loadEventTypePreference() {
+            const savedEventType = localStorage.getItem('preferredEventType');
+            if (savedEventType) {
+                const eventTypeSelect = document.getElementById('eventType');
+                eventTypeSelect.value = savedEventType;
+                console.log('Loaded preference: ' + savedEventType);
+                displayEventFee(); // Show fee for pre-selected event
+            }
+        }
+        // ========================================
+        // 1. BLUR EVENT - Phone Number Validation
+        // ========================================
+        function validatePhoneNumber() {
+            const phoneInput = document.getElementById('phone');
+            const phoneError = document.getElementById('phoneError');
+            const phone = phoneInput.value.trim();
+            
+            // Phone validation regex: accepts (123) 456-7890, 123-456-7890, 1234567890
+            const phoneRegex = /^(\+?1[-.\s]?)?\(?[0-9]{3}\)?[-.\s]?[0-9]{3}[-.\s]?[0-9]{4}$/;
+            
+            if (phone === '') {
+                phoneInput.classList.remove('valid', 'invalid');
+                phoneError.textContent = '';
+                return;
+            }
+            
+            if (phoneRegex.test(phone)) {
+                phoneInput.classList.add('valid');
+                phoneInput.classList.remove('invalid');
+                phoneError.textContent = '✓ Phone number is valid';
+                phoneError.style.color = '#28a745';
+                return true;
+            } else {
+                phoneInput.classList.add('invalid');
+                phoneInput.classList.remove('valid');
+                phoneError.textContent = '✗ Invalid phone format. Use (123) 456-7890, 123-456-7890, or 1234567890';
+                phoneError.style.color = '#dc3545';
+                return false;
+            }
+        }
+
+        // ========================================
+        // 2. CHANGE EVENT - Display Event Fee
+        // ========================================
+        function displayEventFee() {
+            const eventTypeSelect = document.getElementById('eventType');
+            const feeDisplay = document.getElementById('feeDisplay');
+            const selectedOption = eventTypeSelect.options[eventTypeSelect.selectedIndex];
+            
+            if (selectedOption.value === '') {
+                feeDisplay.textContent = '';
+                return;
+            }
+            
+            const fee = selectedOption.getAttribute('data-fee');
+            const eventType = selectedOption.value;
+            
+            if (fee === '0') {
+                feeDisplay.innerHTML = `<span style="color: #28a745;">✓ ${eventType} is FREE!</span>`;
+            } else {
+                feeDisplay.innerHTML = `<span>Registration Fee: <strong>$${fee}</strong></span>`;
+            }
+            feeDisplay.classList.add('show');
+        }
+
+        // ========================================
+        // 3. KEY EVENTS - Character Counter
+        // ========================================
+        function updateCharacterCount() {
+            const textarea = document.getElementById('message');
+            const counter = document.getElementById('charCounter');
+            const currentLength = textarea.value.length;
+            const maxLength = textarea.maxLength;
+            const remaining = maxLength - currentLength;
+            
+            counter.textContent = `${currentLength} / ${maxLength} characters`;
+            
+            if (remaining <= 50) {
+                counter.classList.add('warning');
+                counter.textContent += ` (${remaining} remaining)`;
+            } else {
+                counter.classList.remove('warning');
+            }
+        }
+
+        // ========================================
+        // 4. DOUBLE-CLICK EVENT - Image Enlargement
+        // ========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all event images
+            const eventImages = document.querySelectorAll('.event-image');
+            
+            eventImages.forEach(image => {
+                image.addEventListener('dblclick', function(event) {
+                    event.stopPropagation();
+                    enlargeImage(this);
+                });
+            });
+            
+            // Close modal when clicking on the overlay
+            const modalOverlay = document.getElementById('imageModal');
+            if (modalOverlay) {
+                modalOverlay.addEventListener('click', function() {
+                    closeImageModal();
+                });
+            }
+        });
+
+        function enlargeImage(imgElement) {
+            // Create modal if it doesn't exist
+            let modalOverlay = document.getElementById('imageModal');
+            if (!modalOverlay) {
+                modalOverlay = document.createElement('div');
+                modalOverlay.id = 'imageModal';
+                modalOverlay.className = 'modal-overlay';
+                document.body.appendChild(modalOverlay);
+            }
+            
+            // Create SVG clone for display
+            const svgClone = imgElement.cloneNode(true);
+            svgClone.className = 'modal-image';
+            svgClone.width = 600;
+            svgClone.height = 500;
+            
+            // Clear previous content and add new image
+            modalOverlay.innerHTML = '';
+            modalOverlay.appendChild(svgClone);
+            modalOverlay.classList.add('show');
+            
+            // Close on escape key
+            const closeOnEscape = function(event) {
+                if (event.key === 'Escape') {
+                    closeImageModal();
+                    document.removeEventListener('keydown', closeOnEscape);
+                }
+            };
+            document.addEventListener('keydown', closeOnEscape);
+        }
+
+        function closeImageModal() {
+            const modalOverlay = document.getElementById('imageModal');
+            if (modalOverlay) {
+                modalOverlay.classList.remove('show');
+            }
+        }
+
+        // ========================================
+        // 5. CLICK EVENT - Submit Confirmation Dialog
+        // ========================================
+        function handleSubmitClick() {
+            // Validate form before showing confirmation
+            const form = document.getElementById('eventRegistrationForm');
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const eventDate = document.getElementById('eventDate').value;
+            const eventType = document.getElementById('eventType').value;
+            const message = document.getElementById('message').value.trim();
+            
+            // Check required fields
+            if (!fullName || !email || !phone || !eventDate || !eventType || !message) {
+                alert('Please fill out all required fields.');
+                return;
+            }
+            
+            // Validate phone number
+            if (!validatePhoneNumber()) {
+                alert('Please enter a valid phone number.');
+                return;
+            }
+            
+            // Show confirmation modal
+            showSubmitConfirmation(fullName, eventType, email, phone);
+        }
+
+        function showSubmitConfirmation(fullName, eventType, email, phone) {
+            const backdrop = document.getElementById('modalBackdrop');
+            const confirmation = document.getElementById('submitConfirmation');
+            const confirmationText = document.getElementById('confirmationText');
+            
+            // Build confirmation message
+            const message = `
+                <strong>Registration Summary:</strong><br><br>
+                <strong>Name:</strong> ${fullName}<br>
+                <strong>Email:</strong> ${email}<br>
+                <strong>Phone:</strong> ${phone}<br>
+                <strong>Event Type:</strong> ${eventType}<br><br>
+                <strong>Do you want to proceed with this registration?</strong>
+            `;
+            
+            confirmationText.innerHTML = message;
+            backdrop.classList.add('show');
+            confirmation.classList.add('show');
+        }
+
+        function submitForm() {
+            const backdrop = document.getElementById('modalBackdrop');
+            const confirmation = document.getElementById('submitConfirmation');
+            backdrop.classList.remove('show');
+            confirmation.classList.remove('show');
+            
+            // Get form values
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const eventDate = document.getElementById('eventDate').value;
+            const eventType = document.getElementById('eventType').value;
+            const message = document.getElementById('message').value;
+            const selectedOption = document.getElementById('eventType').options[document.getElementById('eventType').selectedIndex];
+            const fee = selectedOption.getAttribute('data-fee');
+
+            // Format the date for display
+            const dateObj = new Date(eventDate);
+            const formattedDate = dateObj.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Create confirmation message
+            const confirmationMessage = `
+                <strong>✓ Registration Successful!</strong><br><br>
+                Thank you, <strong>${fullName}</strong>!<br>
+                Your registration for the <strong>${eventType}</strong> on <strong>${formattedDate}</strong> has been confirmed.<br>
+                A confirmation email has been sent to <strong>${email}</strong>.<br>
+                <strong>Event Fee:</strong> ${fee === '0' ? 'FREE' : '$' + fee}<br>
+                <strong>Contact:</strong> ${message.substring(0, 50)}${message.length > 50 ? '...' : ''}<br><br>
+                We look forward to seeing you at the event!
+            `;
+
+            // Display confirmation in the output element
+            const outputElement = document.getElementById('confirmationOutput');
+            outputElement.innerHTML = confirmationMessage;
+            outputElement.classList.add('show');
+
+            // Scroll to confirmation message
+            outputElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            // Reset form after 3 seconds
+            setTimeout(() => {
+                document.getElementById('eventRegistrationForm').reset();
+                outputElement.classList.remove('show');
+                document.getElementById('charCounter').textContent = '0 / 500 characters';
+                document.getElementById('feeDisplay').textContent = '';
+                document.getElementById('phoneError').textContent = '';
+                const phoneInput = document.getElementById('phone');
+                phoneInput.classList.remove('valid', 'invalid');
+            }, 4000);
+        }
+
+        function cancelSubmission() {
+            const backdrop = document.getElementById('modalBackdrop');
+            const confirmation = document.getElementById('submitConfirmation');
+            backdrop.classList.remove('show');
+            confirmation.classList.remove('show');
+        }
+
+        // Close modal when pressing Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const backdrop = document.getElementById('modalBackdrop');
+                const confirmation = document.getElementById('submitConfirmation');
+                if (confirmation.classList.contains('show')) {
+                    cancelSubmission();
+                }
+            }
+        });
+
+        // Load preferences and setup image gallery on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadEventTypePreference();
+            
+            // Get all event images and add double-click handler
+            const eventImages = document.querySelectorAll('.event-image');
+            
+            eventImages.forEach(image => {
+                image.addEventListener('dblclick', function(event) {
+                    event.stopPropagation();
+                    enlargeImage(this);
+                });
+            });
+            
+            // Close modal when clicking on the overlay
+            const modalOverlay = document.getElementById('imageModal');
+            if (modalOverlay) {
+                modalOverlay.addEventListener('click', function() {
+                    closeImageModal();
+                });
+            }
+
+            // Track form changes for unload warning
+            const formInputs = document.querySelectorAll('#eventRegistrationForm input, #eventRegistrationForm select, #eventRegistrationForm textarea');
+            
+            formInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const anyFieldFilled = Array.from(formInputs).some(field => {
+                        if (field.type === 'text' || field.type === 'email' || field.type === 'tel' || field.type === 'date') {
+                            return field.value.trim() !== '';
+                        } else if (field.type === 'select-one') {
+                            return field.value !== '';
+                        } else if (field.tagName === 'TEXTAREA') {
+                            return field.value.trim() !== '';
+                        }
+                        return false;
+                    });
+                    
+                    formHasChanges = anyFieldFilled;
+                });
+                
+                input.addEventListener('input', function() {
+                    const anyFieldFilled = Array.from(formInputs).some(field => {
+                        if (field.type === 'text' || field.type === 'email' || field.type === 'tel' || field.type === 'date') {
+                            return field.value.trim() !== '';
+                        } else if (field.type === 'select-one') {
+                            return field.value !== '';
+                        } else if (field.tagName === 'TEXTAREA') {
+                            return field.value.trim() !== '';
+                        }
+                        return false;
+                    });
+                    
+                    formHasChanges = anyFieldFilled;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
